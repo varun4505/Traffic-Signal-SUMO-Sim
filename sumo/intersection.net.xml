@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<net version="1.16" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+    <location netOffset="0.00,0.00" convBoundary="-150.00,-150.00,150.00,150.00" origBoundary="-150.00,-150.00,150.00,150.00" projParameter="!"/>
+
+    <edge id="north_in" from="n" to="c" priority="1">
+        <lane id="north_in_0" index="0" speed="13.90" length="120.00" shape="0.00,120.00 0.00,12.00"/>
+    </edge>
+    <edge id="south_in" from="s" to="c" priority="1">
+        <lane id="south_in_0" index="0" speed="13.90" length="120.00" shape="0.00,-120.00 0.00,-12.00"/>
+    </edge>
+    <edge id="east_in" from="e" to="c" priority="1">
+        <lane id="east_in_0" index="0" speed="13.90" length="120.00" shape="120.00,0.00 12.00,0.00"/>
+    </edge>
+    <edge id="west_in" from="w" to="c" priority="1">
+        <lane id="west_in_0" index="0" speed="13.90" length="120.00" shape="-120.00,0.00 -12.00,0.00"/>
+    </edge>
+
+    <edge id="north_out" from="c" to="n" priority="1">
+        <lane id="north_out_0" index="0" speed="13.90" length="120.00" shape="0.00,12.00 0.00,120.00"/>
+    </edge>
+    <edge id="south_out" from="c" to="s" priority="1">
+        <lane id="south_out_0" index="0" speed="13.90" length="120.00" shape="0.00,-12.00 0.00,-120.00"/>
+    </edge>
+    <edge id="east_out" from="c" to="e" priority="1">
+        <lane id="east_out_0" index="0" speed="13.90" length="120.00" shape="12.00,0.00 120.00,0.00"/>
+    </edge>
+    <edge id="west_out" from="c" to="w" priority="1">
+        <lane id="west_out_0" index="0" speed="13.90" length="120.00" shape="-12.00,0.00 -120.00,0.00"/>
+    </edge>
+
+    <junction id="n" type="priority" x="0.00" y="120.00" incLanes="north_out_0" intLanes="" shape="-3.00,120.00 3.00,120.00 3.00,126.00 -3.00,126.00"/>
+    <junction id="s" type="priority" x="0.00" y="-120.00" incLanes="south_out_0" intLanes="" shape="-3.00,-120.00 3.00,-120.00 3.00,-126.00 -3.00,-126.00"/>
+    <junction id="e" type="priority" x="120.00" y="0.00" incLanes="east_out_0" intLanes="" shape="120.00,3.00 126.00,3.00 126.00,-3.00 120.00,-3.00"/>
+    <junction id="w" type="priority" x="-120.00" y="0.00" incLanes="west_out_0" intLanes="" shape="-120.00,3.00 -126.00,3.00 -126.00,-3.00 -120.00,-3.00"/>
+
+    <junction id="c" type="traffic_light" x="0.00" y="0.00" incLanes="north_in_0 south_in_0 east_in_0 west_in_0" intLanes="" shape="-8.00,-8.00 8.00,-8.00 8.00,8.00 -8.00,8.00" tl="tl_0"/>
+
+    <connection from="north_in" to="south_out" fromLane="0" toLane="0" tl="tl_0" linkIndex="0"/>
+    <connection from="south_in" to="north_out" fromLane="0" toLane="0" tl="tl_0" linkIndex="1"/>
+    <connection from="east_in" to="west_out" fromLane="0" toLane="0" tl="tl_0" linkIndex="2"/>
+    <connection from="west_in" to="east_out" fromLane="0" toLane="0" tl="tl_0" linkIndex="3"/>
+
+    <tlLogic id="tl_0" type="static" programID="0" offset="0">
+        <phase duration="35" state="GGrr"/>
+        <phase duration="5" state="yyrr"/>
+        <phase duration="35" state="rrGG"/>
+        <phase duration="5" state="rryy"/>
+    </tlLogic>
+</net>
